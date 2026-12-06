@@ -1,0 +1,55 @@
+{
+  "name": "micro-flow-editor-desktop",
+  "productName": "Micro-Flow Editor",
+  "version": "1.0.0",
+  "description": "Desktop app for Micro-Flow Editor, the visual builder for @ronaldroe/micro-flow logic flows.",
+  "type": "module",
+  "main": "main.js",
+  "author": "Starkey Software",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "dependencies": {
+    "@ronaldroe/micro-flow-editor": "^1.1.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.starkeysoft.microfloweditor",
+    "productName": "Micro-Flow Editor",
+    "files": [
+      "main.js",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/{pg,pg-hstore,mysql2,mariadb,tedious,redis,@redis}/**"
+    ],
+    "asarUnpack": [
+      "node_modules/sqlite3/**"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Development",
+      "maintainer": "Starkey Software"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.developer-tools"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "artifactName": "micro-flow-editor-${version}-${arch}.${ext}"
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
+  },
+  "homepage": "https://github.com/starkeysoft/micro-flow-editor"
+}
