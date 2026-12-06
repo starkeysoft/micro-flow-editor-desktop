@@ -7,6 +7,7 @@ import { app, BrowserWindow, Menu, dialog, shell } from 'electron';
 import net from 'node:net';
 import path from 'node:path';
 import fs from 'node:fs';
+import { startUpdater, checkForUpdatesFromMenu } from './updater.js';
 
 const PREFERRED_PORT = Number(process.env.MFB_PORT) || 8090;
 const HOST = '127.0.0.1';
@@ -114,6 +115,7 @@ function buildMenu() {
         { label: 'Open in Browser', click: () => shell.openExternal(origin) },
         { label: 'Copy Editor URL (webhooks, MCP)', click: async () => (await import('electron')).clipboard.writeText(origin) },
         { label: 'Show Data Folder', click: () => shell.openPath(app.getPath('userData')) },
+        { label: 'Check for Updates…', click: () => checkForUpdatesFromMenu() },
         { type: 'separator' },
         { label: 'Micro-Flow Editor on npm', click: () => shell.openExternal('https://www.npmjs.com/package/@ronaldroe/micro-flow-editor') },
       ],
@@ -126,6 +128,7 @@ async function boot() {
   await startEditor();
   buildMenu();
   createWindow();
+  startUpdater(() => mainWindow);
   app.on('activate', () => { if (!mainWindow) createWindow(); });
 }
 
@@ -140,7 +143,10 @@ app.on('before-quit', (event) => {
   if (quitting || !editor) return;
   event.preventDefault();
   quitting = true;
+  // Quit again once closed (quitting is now set, so this handler lets it
+  // through). app.quit() rather than app.exit() so the 'quit' event fires,
+  // which the updater needs to install a downloaded update on quit.
   editor.close()
     .catch((error) => console.error(`Shutdown failed: ${error.message}`))
-    .finally(() => app.exit(0));
+    .finally(() => app.quit());
 });

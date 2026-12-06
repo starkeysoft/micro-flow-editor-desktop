@@ -1,6 +1,7 @@
 name: Build and release
 
 # Push a tag like v1.0.1 to build every platform and publish a GitHub Release.
+# The latest*.yml and .blockmap files are what the app's auto-updater reads.
 # Run it by hand (Actions tab -> Run workflow) to build without releasing;
 # the installers are then attached to the run as artifacts.
 on:
@@ -19,15 +20,23 @@ jobs:
         include:
           - os: windows-latest
             name: windows
-            files: dist/*.exe
+            files: |
+              dist/*.exe
+              dist/*.exe.blockmap
+              dist/latest.yml
           - os: macos-latest
             name: macos
-            files: dist/*.dmg
+            files: |
+              dist/*.dmg
+              dist/*.zip
+              dist/*.blockmap
+              dist/latest-mac.yml
           - os: ubuntu-latest
             name: linux
             files: |
               dist/*.AppImage
               dist/*.deb
+              dist/latest-linux.yml
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
