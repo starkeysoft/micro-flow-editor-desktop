@@ -25,6 +25,7 @@
     "files": [
       "main.js",
       "package.json",
+      "build/icon.png",
       "node_modules/**/*",
       "!node_modules/{pg,pg-hstore,mysql2,mariadb,tedious,redis,@redis}/**"
     ],

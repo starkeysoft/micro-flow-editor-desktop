@@ -73,6 +73,7 @@ function createWindow() {
     minWidth: 800,
     minHeight: 560,
     title: 'Micro-Flow Editor',
+    icon: path.join(import.meta.dirname, 'build', 'icon.png'),
     backgroundColor: '#0f1014',
     show: false,
     webPreferences: {
